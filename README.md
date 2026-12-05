@@ -1,5 +1,7 @@
 # file-drop-watcher-py
 
+[![ci](https://github.com/andrew-myers-collab/file-drop-watcher-py/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-myers-collab/file-drop-watcher-py/actions/workflows/ci.yml)
+
 Machines write output files (CSV, JSON, XML) into shared folders, and one bad file can break a downstream load. `file-drop-watcher-py` polls a folder, checks each file name and content against a rules file, moves good files to `accepted/`, moves bad files to `quarantine/` with a reason file, and writes one alert line per problem. It is a Python port of `file-drop-watcher` (written in Go), with the same rule IDs, messages, sort order and exit codes, so the two implementations can be compared. It uses only the Python standard library.
 
 ## Quick start
