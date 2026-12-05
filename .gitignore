@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.demo_tmp/
+quarantine/
+accepted/
+alerts.log
+.venv/

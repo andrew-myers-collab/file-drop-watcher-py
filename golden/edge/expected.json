@@ -1,0 +1,35 @@
+{
+ "exit_code": 1,
+ "rules": {
+  "DUP001": 1,
+  "XML001": 2
+ },
+ "accepted": [
+  "LTH01_20261114T080000Z_0201.csv",
+  "LTH01_20261114T110000Z_0204.xml",
+  "MIL02_20261114T090000Z_0202.json",
+  "PRS03_20261114T100000Z_0203.xml",
+  "line1/MIL02_20261114T140000Z_0207.csv"
+ ],
+ "quarantined": {
+  "MIL02_20261114T120000Z_0205.xml": [
+   [
+    "XML001",
+    "undefined byte 0x81"
+   ]
+  ],
+  "PRS03_20261114T130000Z_0206.xml": [
+   [
+    "XML001",
+    "unsupported encoding KOI8-R"
+   ]
+  ],
+  "line2/LTH01_20261114T150000Z_0208.csv": [
+   [
+    "DUP001",
+    "same content as an earlier file"
+   ]
+  ]
+ },
+ "summary_head": "scanned 8, accepted 5, quarantined 3, skipped 0\n"
+}

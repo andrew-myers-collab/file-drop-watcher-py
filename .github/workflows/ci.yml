@@ -1,0 +1,31 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: python --version
+      - name: Tests
+        run: python -m unittest discover -s tests -t .
+      - name: Demo
+        shell: bash
+        run: |
+          python -m file_drop_watcher demo | tee demo-output.txt
+          grep -q "^scanned 29, accepted 12, quarantined 17, skipped 0$" demo-output.txt
+          python -m file_drop_watcher demo --v2 | tee demo-output-v2.txt
+          grep -q "^scanned 8, accepted 5, quarantined 3, skipped 0$" demo-output-v2.txt

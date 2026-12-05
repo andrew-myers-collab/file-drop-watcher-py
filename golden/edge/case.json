@@ -1,0 +1,6 @@
+{
+ "dir": "samples/drop_v2",
+ "rules": "samples/rules_v2.json",
+ "now": "2026-11-15T00:00:00Z",
+ "recursive": true
+}

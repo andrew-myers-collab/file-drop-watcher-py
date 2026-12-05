@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# The samples hold exact bytes (BOM, Latin-1, windows-1252, sizes). Git must not change them.
+samples/drop/** binary
+samples/drop_v2/** binary
